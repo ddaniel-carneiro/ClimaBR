@@ -1,0 +1,430 @@
+{
+  "info": {
+    "name": "ClimaBR API - Agregação de Dados Climáticos",
+    "description": "API REST profissional para consulta agregada de dados climáticos e geográficos de cidades brasileiras.\n\nDesenvolvida como projeto acadêmico de Técnicas de Integração de Sistemas.\n\n**Stack:**\n- Node.js + Express 5\n- TypeScript\n- Axios para consumo de APIs externas\n- Arquitetura MVC\n\n**APIs externas integradas:**\n- BrasilAPI/IBGE (coordenadas e municípios)\n- Open-Meteo (dados climáticos)\n\n**Base URL:** http://localhost:3001",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/health",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "health"]
+            },
+            "description": "Verifica o status e disponibilidade da API.\n\n**Retorna:**\n- Status da API (healthy/unhealthy)\n- Versão atual\n- Timestamp da consulta\n\n**Uso:**\nPerfeito para monitoramento e verificação de uptime."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/health",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "v1", "health"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"healthy\",\n  \"versao\": \"1.0.0\",\n  \"timestamp\": \"2024-01-15T10:30:00.000Z\"\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Endpoints para verificação de status e saúde da API"
+    },
+    {
+      "name": "Clima",
+      "item": [
+        {
+          "name": "Buscar Clima - Fortaleza/CE",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/clima/Fortaleza?uf=CE",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "clima", "Fortaleza"],
+              "query": [
+                {
+                  "key": "uf",
+                  "value": "CE",
+                  "description": "Sigla do estado (obrigatório)"
+                }
+              ]
+            },
+            "description": "Busca dados climáticos agregados de Fortaleza/CE.\n\n**Fluxo de integração:**\n1. Valida nome da cidade e UF\n2. Consulta BrasilAPI para obter coordenadas geográficas\n3. Consulta Open-Meteo com as coordenadas\n4. Agrega e padroniza os dados\n5. Retorna JSON estruturado\n\n**Parâmetros:**\n- `nome_cidade` (path): Nome da cidade\n- `uf` (query): Sigla do estado (2 letras, obrigatório)\n\n**Retorna:**\n- Nome e estado\n- Dados climáticos (temperatura, vento, condição)\n- Coordenadas geográficas\n- Timestamp da consulta"
+          },
+          "response": [
+            {
+              "name": "Success - Fortaleza/CE",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/clima/Fortaleza?uf=CE",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "v1", "clima", "Fortaleza"],
+                  "query": [
+                    {
+                      "key": "uf",
+                      "value": "CE"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"nome\": \"Fortaleza\",\n  \"estado\": \"CE\",\n  \"clima\": {\n    \"temperatura\": 31,\n    \"velocidade_vento\": 12,\n    \"condicao\": \"Parcialmente Nublado\"\n  },\n  \"coordenadas\": {\n    \"latitude\": -3.73,\n    \"longitude\": -38.52\n  },\n  \"consultado_em\": \"2024-01-15T10:30:00.000Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Buscar Clima - São Paulo/SP",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/clima/São Paulo?uf=SP",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "clima", "São Paulo"],
+              "query": [
+                {
+                  "key": "uf",
+                  "value": "SP"
+                }
+              ]
+            },
+            "description": "Exemplo de busca para São Paulo/SP.\n\nDemonstra o funcionamento com cidades de grande porte."
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Clima - Rio de Janeiro/RJ",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/clima/Rio de Janeiro?uf=RJ",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "clima", "Rio de Janeiro"],
+              "query": [
+                {
+                  "key": "uf",
+                  "value": "RJ"
+                }
+              ]
+            },
+            "description": "Exemplo de busca para Rio de Janeiro/RJ."
+          },
+          "response": []
+        },
+        {
+          "name": "Erro - Cidade não encontrada",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/clima/CidadeInexistente?uf=CE",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "clima", "CidadeInexistente"],
+              "query": [
+                {
+                  "key": "uf",
+                  "value": "CE"
+                }
+              ]
+            },
+            "description": "Testa o tratamento de erro quando a cidade não é encontrada.\n\n**Retorna:**\n- Status 404\n- Mensagem de erro descritiva"
+          },
+          "response": [
+            {
+              "name": "404 - Cidade não encontrada",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/clima/CidadeInexistente?uf=CE",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "v1", "clima", "CidadeInexistente"],
+                  "query": [
+                    {
+                      "key": "uf",
+                      "value": "CE"
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"erro\": \"Cidade não encontrada\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Erro - UF inválida",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/clima/Fortaleza?uf=XX",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "clima", "Fortaleza"],
+              "query": [
+                {
+                  "key": "uf",
+                  "value": "XX"
+                }
+              ]
+            },
+            "description": "Testa validação de UF inválida.\n\n**Retorna:**\n- Status 400\n- Mensagem de erro de validação"
+          },
+          "response": [
+            {
+              "name": "400 - UF inválida",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/clima/Fortaleza?uf=XX",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "v1", "clima", "Fortaleza"],
+                  "query": [
+                    {
+                      "key": "uf",
+                      "value": "XX"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"erro\": \"Parâmetro 'uf' é obrigatório e deve ter 2 caracteres\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Erro - Nome de cidade inválido",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/clima/  ?uf=CE",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "clima", "  "],
+              "query": [
+                {
+                  "key": "uf",
+                  "value": "CE"
+                }
+              ]
+            },
+            "description": "Testa validação de nome de cidade vazio ou inválido.\n\n**Retorna:**\n- Status 400\n- Mensagem de erro de validação"
+          },
+          "response": [
+            {
+              "name": "400 - Nome inválido",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/clima/  ?uf=CE",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "v1", "clima", "  "],
+                  "query": [
+                    {
+                      "key": "uf",
+                      "value": "CE"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"erro\": \"Nome da cidade é obrigatório\"\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Endpoints para consulta de dados climáticos agregados"
+    },
+    {
+      "name": "Cidades",
+      "item": [
+        {
+          "name": "Listar Cidades - CE (limite 5)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/cidades/CE?limite=5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "cidades", "CE"],
+              "query": [
+                {
+                  "key": "limite",
+                  "value": "5",
+                  "description": "Número máximo de cidades (padrão: 5)"
+                }
+              ]
+            },
+            "description": "Lista as cidades do estado do Ceará, limitando a 5 resultados.\n\n**Parâmetros:**\n- `sigla_uf` (path): Sigla do estado (2 letras)\n- `limite` (query, opcional): Número máximo de cidades (padrão: 5)\n\n**Retorna:**\n- Sigla do estado\n- Total de cidades no estado\n- Limite aplicado\n- Array de cidades com nome e código IBGE"
+          },
+          "response": [
+            {
+              "name": "Success - CE com 5 cidades",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/cidades/CE?limite=5",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "v1", "cidades", "CE"],
+                  "query": [
+                    {
+                      "key": "limite",
+                      "value": "5"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"estado\": \"CE\",\n  \"total\": 184,\n  \"limite\": 5,\n  \"cidades\": [\n    {\n      \"nome\": \"Abaiara\",\n      \"codigo_ibge\": 2300101\n    },\n    {\n      \"nome\": \"Acarape\",\n      \"codigo_ibge\": 2300150\n    },\n    {\n      \"nome\": \"Acaraú\",\n      \"codigo_ibge\": 2300200\n    },\n    {\n      \"nome\": \"Acopiara\",\n      \"codigo_ibge\": 2300309\n    },\n    {\n      \"nome\": \"Aiuaba\",\n      \"codigo_ibge\": 2300408\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listar Cidades - SP (limite 10)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/cidades/SP?limite=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "cidades", "SP"],
+              "query": [
+                {
+                  "key": "limite",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Lista as primeiras 10 cidades do estado de São Paulo."
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Cidades - RJ (padrão)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/cidades/RJ",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "cidades", "RJ"]
+            },
+            "description": "Lista cidades do Rio de Janeiro sem especificar limite (usa o padrão de 5)."
+          },
+          "response": []
+        },
+        {
+          "name": "Erro - UF inválida",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/cidades/ZZ",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "cidades", "ZZ"]
+            },
+            "description": "Testa validação de sigla de UF inválida.\n\n**Retorna:**\n- Status 400\n- Mensagem de erro de validação"
+          },
+          "response": [
+            {
+              "name": "400 - UF inválida",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/cidades/ZZ",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "v1", "cidades", "ZZ"]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"erro\": \"Sigla de UF inválida\"\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Endpoints para listagem de cidades por estado"
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3001",
+      "type": "string"
+    }
+  ]
+}
